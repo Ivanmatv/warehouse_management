@@ -34,6 +34,5 @@ class Warehouse:
 
         return categories
 
-    def __str__(self):
+    def get_name(self) -> str:
         return self.__name
-

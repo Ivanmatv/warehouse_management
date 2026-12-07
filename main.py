@@ -1,6 +1,6 @@
 from supplier import Supplier
 from warehouse import Warehouse
-from product_data import supplier_products
+from product_data import supplier_products, milk_category
 
 supplier = Supplier("Иван")
 warehouse_13 = Warehouse("Склад-13")
@@ -33,7 +33,7 @@ def show_categories_in_warehouse(warehouse: Warehouse, products: dict, format_fi
     warehouse_categories = warehouse.get_categories()
     formatted_warehouse_categories = ", ".join(warehouse_categories)
     print(
-        f"На складе храняться категории:"
+        f"На складе хранятся категории:"
         f" {formatted_warehouse_categories}"
     )
 

@@ -1,5 +1,6 @@
 from product import Product
 
+
 milk_category = "Milk"
 cookie_category = "Cookie"
 paper_category = "Paper"

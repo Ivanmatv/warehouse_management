@@ -6,20 +6,16 @@ class Supplier:
         self.__name = name
         self.__products: dict = dict()
 
-    def add_product(self, product: Product) -> None:
-        name = product.get_name()
-        barcode = product.get_barcode()
-        category = product.get_category()
-        amount = product.get_amount()
-        storage_temperature = product.get_storage_temperature()
-        storage_humidity = product.get_storage_humidity()
+    def add_product(
+            self,
+            product: Product,
+            barcode: int,
+            amount: int,
+    ) -> None:
+        self.__products[barcode] = [product, amount]
 
-        self.__products[barcode] = [
-            name, product, category, amount, storage_temperature, storage_humidity
-        ]
-
-    def serialize(self, file_format: str) -> dict:
-        print(f"Список продуктов преобразован в формат - {file_format}")
+    def serialize(self) -> dict:
+        print(f"Список продуктов преобразован в формат")
         return self.__products
 
     def __str__(self):

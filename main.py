@@ -1,6 +1,7 @@
-from supplier import Supplier
+form
 from warehouse import Warehouse
 from product_data import supplier_products, milk_category
+
 
 supplier = Supplier("Иван")
 warehouse_13 = Warehouse("Склад-13")
@@ -8,7 +9,6 @@ warehouse_13 = Warehouse("Склад-13")
 for product in supplier_products:
     supplier.add_product(product)
 
-format_file = 'JSON'
 products_data = supplier.serialize(format_file)
 
 

@@ -1,13 +1,21 @@
-form
 from warehouse import Warehouse
+from csv_supplier import CsvSupplier
+from supplier import Supplier
+from xml_supplier import XmlSupplier
+from json_supplier import JsonSupplier
 from product_data import supplier_products, milk_category
 
 
-supplier = Supplier("Иван")
+xml_supplier = XmlSupplier("Иван")
+csv_supplier = CsvSupplier("Игорь")
+json_supplier = JsonSupplier("Федя")
+
 warehouse_13 = Warehouse("Склад-13")
 
-for product in supplier_products:
-    supplier.add_product(product)
+
+def add_products_to_supplier(supplier: Supplier, products: list, ) -> None:
+    for product, amount  in products:
+        supplier.add_product(product, amount)
 
 products_data = supplier.serialize(format_file)
 

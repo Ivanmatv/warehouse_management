@@ -3,65 +3,50 @@ from csv_supplier import CsvSupplier
 from supplier import Supplier
 from xml_supplier import XmlSupplier
 from json_supplier import JsonSupplier
-from product_data import supplier_products, milk_category
+from product_data import products, milk_category, cookie_category
 
-
-xml_supplier = XmlSupplier("Иван")
-csv_supplier = CsvSupplier("Игорь")
-json_supplier = JsonSupplier("Федя")
+xml_supplier = XmlSupplier(name="Иван", format_file="XML")
+csv_supplier = CsvSupplier(name="Игорь", format_file="CSV")
+json_supplier = JsonSupplier(name="Федя", format_file="JSON")
 
 warehouse_13 = Warehouse("Склад-13")
 
 
-def add_products_to_supplier(supplier: Supplier, products: list, ) -> None:
-    for product, amount  in products:
-        supplier.add_product(product, amount)
+class WarehouseManagement:
+    def add_products_to_supplier(
+            self, supplier: Supplier, products: list
+    ) -> None:
+        for product  in products:
+            output_product, amount, barcode = product
+            supplier.add_product(output_product, barcode, amount,)
 
-products_data = supplier.serialize(format_file)
+    def show_product_in_warehouse(
+            self,
+            warehouse: Warehouse,
+            category: str
+    ) -> None:
+        warehouse_products = warehouse.get_products_by_category(category)
 
+        print(f"На складе храниться товар категории - {category}:")
+        for items in warehouse_products:
+            product, quantity = items
+            print(f"Продукт: {product} - {quantity} шт.")
 
-def show_product_in_warehouse(
-        warehouse: Warehouse,
-        products: dict,
-        category: str,
-        format_file: str
-) -> None:
-    warehouse.deserialize(products=products, format_file=format_file)
-
-    warehouse_products = warehouse.get_products_by_category(category)
-
-    print(f"На складе храниться товар категории - {category}:")
-    for items in warehouse_products:
-        product, quantity = items
-        print(f"Продукт: {product} - {quantity} шт.")
-
-def show_categories_in_warehouse(warehouse: Warehouse, products: dict, format_file: str):
-    warehouse.deserialize(products=products, format_file=format_file)
-
-    warehouse_categories = warehouse.get_categories()
-    formatted_warehouse_categories = ", ".join(warehouse_categories)
-    print(
-        f"На складе хранятся категории:"
-        f" {formatted_warehouse_categories}"
-    )
+    def show_categories_in_warehouse(self, warehouse: Warehouse):
+        warehouse_categories = warehouse.get_categories()
+        formatted_warehouse_categories = ", ".join(warehouse_categories)
+        print(
+            f"На складе хранятся категории:"
+            f" {formatted_warehouse_categories}"
+        )
 
 
-print()
+manager = WarehouseManagement()
+manager.add_products_to_supplier(csv_supplier, products)
+manager.add_products_to_supplier(xml_supplier, products)
+manager.add_products_to_supplier(json_supplier, products)
 
+warehouse_13.deserialize(xml_supplier)
 
-show_product_in_warehouse(
-    warehouse=warehouse_13,
-    products=products_data,
-    category=milk_category,
-    format_file=format_file
-)
-
-
-print()
-
-
-show_categories_in_warehouse(
-    warehouse=warehouse_13,
-    products=products_data,
-    format_file=format_file
-)
+manager.show_categories_in_warehouse(warehouse_13)
+manager.show_product_in_warehouse(warehouse_13, cookie_category)

@@ -1,38 +1,54 @@
+from warehouse_management.supplier import Supplier
+
+
 class Warehouse:
     def __init__(self, name: str):
         self.__name = name
-        self.__products: dict = dict()
+        self.__products = dict()
 
-    def deserialize(self, products: dict, format_file: str) -> None:
-        print(f"Файл десериализован из формата - {format_file}")
-        self.__products = products
+    def deserialize(self, supplier: Supplier) -> None:
+        products = supplier.serialize_file()
+        format_file = supplier.get_format_file()
 
-    def get_products_by_category(self, category: str) -> list[tuple[str, int]]:
-        name_index = 0
-        category_index = 2
+        match format_file:
+            case "CSV": self.__csv_convert(products)
+            case "XML": self.__xml_convert(products)
+            case "JSON": self.__json_convert(products)
 
+    def get_products_by_category(self, input_category: str) -> list[tuple[str, int]]:
         products = []
-        products_count = []
+
+        for items in self.__products.values():
+            product, amount = items
+            product_category = product.get_category()
+
+            if product_category == input_category:
+                product_name = product.get_name()
+                products.append((product_name, amount))
+
+        return products
+
+    def get_categories(self) -> set:
+        categories = set()
 
         for _, items in self.__products.items():
-            if items[category_index] == category:
-                product_name = items[name_index]
-                products.append(product_name)
-                products_count = [
-                    (product, products.count(product)) for product in set(products)
-                ]
-
-        return products_count
-
-    def get_categories(self) -> list:
-        category_index = 2
-
-        categories = []
-        for _, items in self.__products.items():
-            category = items[category_index]
-            categories.append(category)
+            product, _ = items
+            category = product.get_category()
+            categories.add(category)
 
         return categories
 
     def get_name(self) -> str:
         return self.__name
+
+    def __xml_convert(self, products: dict):
+        print(f"Файл десериализован из формата - XML")
+        self.__products = products
+
+    def __csv_convert(self, products: dict):
+        print(f"Файл десериализован из формата - CSV")
+        self.__products = products
+
+    def __json_convert(self, products: dict):
+        print(f"Файл десериализован из формата - JSON")
+        self.__products = products
